@@ -1,0 +1,45 @@
+# Legacy System Refactoring Inference Agent (LSRI-Agent)
+## 基于多智能体协作的遗留系统重构推演助手
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Framework: LangGraph](https://img.shields.io/badge/Framework-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
+
+> **"让重构不再是孤注一掷的冒险，而是基于逻辑推演的精准手术。"**
+
+---
+
+## 🚀 项目愿景
+在大型软件企业（如 Google, Tencent, Alibaba）的研发实践中，面对数以万行计的“祖传代码”（Legacy Code），架构演进往往伴随着巨大的认知成本与线上风险。**LSRI-Agent** 旨在利用大模型（LLM）的超长上下文理解能力与多智能体（Multi-Agent）协作流，自动化完成从“旧单体代码解析”到“微服务架构建议”的完整闭环推演。
+
+## 🛠️ 核心架构
+本项目采用 **LangGraph** 构建有向无环图（DAG）工作流，将重构任务拆解为三个垂直领域的专业 Agent：
+
+### 1. 探针解析 Agent (Parser & Extraction)
+* **职责**：执行静态代码分析，提取 AST（抽象语法树）与函数调用图（Call Graph）。
+* **技术**：基于 Tree-sitter 的代码结构化提取 + LLM 语义识别。
+* **产出**：系统拓扑结构、核心业务实体（Entity）、状态机逻辑。
+
+### 2. DDD 领域推演 Agent (DDD Planning)
+* **职责**：基于 **领域驱动设计 (DDD)** 原则进行逻辑建模。
+* **技术**：上下文边界划分、子域识别、限界上下文（Bounded Context）定义。
+* **产出**：微服务拆分蓝图、跨服务契约（OpenAPI Specs）。
+
+### 3. 风控演进 Agent (Risk & Transition)
+* **职责**：识别分布式事务风险，生成“绞杀者模式”过渡代码。
+* **技术**：数据一致性分析、防腐层（ACL）自动生成。
+* **产出**：风险评估报告、双写/路由过渡脚本。
+
+---
+
+## 📊 工作流示意
+```mermaid
+graph TD
+    A[Legacy Source Code] --> B(Parser Agent)
+    B -->|AST & Topology| C(DDD Planning Agent)
+    C -->|Domain Boundaries| D(Risk & Transition Agent)
+    D -->|Refactoring Plan| E[Final Reports & Transition Code]
+    
+    style B fill:#f96,stroke:#333,stroke-width:2px
+    style C fill:#69f,stroke:#333,stroke-width:2px
+    style D fill:#6f9,stroke:#333,stroke-width:2px
